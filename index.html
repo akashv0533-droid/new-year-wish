@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffdce9">
+  <title>For You ♡ | New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink:#ffd8e7;--pink2:#ffb8d0;--rose:#e96f9d;--ink:#57364e;--cream:#fff8f6;--lav:#e8d9f5}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;background:linear-gradient(180deg,#f5d9f0 0%,#ffe4ed 34%,#fff0f3 70%,#f8d9ee 100%);overflow-x:hidden}
+    button{font:inherit}
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,5vw,56px);font-family:"Patrick Hand",cursive;font-size:1.15rem}
+    .topbar span{white-space:nowrap}
+    .hero{min-height:590px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:44px 18px 70px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#ffd4e5 0 18%,transparent 58%),linear-gradient(155deg,#29284d 0%,#655078 46%,#d58aaa 100%);color:#fff4fa}
+    .hero:before{content:"";position:absolute;inset:auto -8% -75px;height:190px;background:#ffe5ed;border-radius:50% 50% 0 0;filter:blur(2px)}
+    .moon{position:absolute;right:9%;top:10%;width:78px;height:78px;border-radius:50%;background:#fff0d9;box-shadow:0 0 35px #ffe5c8}
+    .moon:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 28% 30%,#efd7c9 0 5%,transparent 6%),radial-gradient(circle at 68% 63%,#efd7c9 0 8%,transparent 9%)}
+    .stars{position:absolute;inset:0;pointer-events:none;color:#ffe1ef;font-size:22px}
+    .stars i{position:absolute;font-style:normal;animation:twinkle 2.8s ease-in-out infinite alternate}
+    .stars i:nth-child(1){left:9%;top:19%}.stars i:nth-child(2){left:24%;top:11%}.stars i:nth-child(3){right:25%;top:22%}.stars i:nth-child(4){left:16%;top:54%}.stars i:nth-child(5){right:12%;top:49%}.stars i:nth-child(6){left:49%;top:8%}
+    @keyframes twinkle{to{opacity:.35;transform:scale(.7) rotate(18deg)}}
+    .hero-kicker{font-family:"Patrick Hand",cursive;font-size:1.3rem;letter-spacing:.06em;margin:0 0 8px}
+    h1{font:clamp(3rem,10vw,6rem)/1.05 "Pacifico",cursive;margin:0;text-shadow:0 5px 18px #201a3c66}
+    .subtitle{font:clamp(1.3rem,4vw,2rem) "Patrick Hand",cursive;margin:12px 0 25px}
+    .countdown{display:grid;grid-template-columns:repeat(4,minmax(62px,100px));gap:9px;position:relative;z-index:1}
+    .timebox{padding:13px 7px;border:1px solid #fff9;border-radius:17px;background:#ffeaf2e8;color:#58364e;box-shadow:0 7px 22px #2b183b33}
+    .timebox strong{display:block;font-size:clamp(1.55rem,5vw,2.25rem);font-weight:700;font-variant-numeric:tabular-nums}
+    .timebox small{font-family:"Patrick Hand",cursive;font-size:1rem}
+    #countdown-note{font:1.25rem "Patrick Hand",cursive;margin:17px 0 20px;position:relative;z-index:1}
+    .music{position:relative;z-index:2;width:min(440px,94%);display:flex;align-items:center;gap:12px;padding:12px 16px;background:#ffeaf2;border:1px solid #fff;border-radius:999px;color:var(--ink);box-shadow:0 8px 25px #291a3b40}
+    .play{border:0;border-radius:50%;width:42px;height:42px;background:var(--rose);color:white;font-size:1.1rem;cursor:pointer;flex:none}
+    .music-meta{flex:1;text-align:left;min-width:0}.music-meta b{font:1.1rem "Patrick Hand",cursive}.music-meta small{display:block;opacity:.7;font-size:.72rem}
+    .music input{width:100%;accent-color:var(--rose);margin-top:5px}
+    .volume{font-size:1.1rem}
+    .hint{position:absolute;bottom:16px;z-index:2;color:#75465d;font-size:.8rem}
+    main{max-width:1120px;margin:auto;padding:34px clamp(12px,3vw,30px) 50px}
+    .intro{text-align:center;margin:8px auto 32px;max-width:650px}
+    .intro h2,.month-title,.ending h2{font:clamp(1.8rem,5vw,2.7rem) "Pacifico",cursive}
+    .intro p{font:1.15rem "Patrick Hand",cursive;margin:8px 0}
+    .months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .month{border:2px dashed #f2a8c5;border-radius:25px;padding:15px 12px 18px;background:#fff4f6a8;opacity:0;transform:translateY(28px) scale(.98);filter:blur(3px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s ease}
+    .month.revealed{opacity:1;transform:none;filter:none}
+    .month:last-child{grid-column:1/-1;max-width:550px;width:100%;justify-self:center}
+    .month-title{text-align:center;margin:-31px auto 14px;width:max-content;max-width:100%;padding:4px 25px 8px;background:#ffb8d0;border-radius:10px;transform:rotate(-2deg);font-size:1.75rem}
+    .month-title span{font-family:"DM Sans";font-size:1.1rem}
+    .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+    .polaroid{background:#fffdfd;padding:7px 7px 10px;border-radius:3px;box-shadow:0 5px 13px #6c365022;border:1px solid #f2d7e1;transform:rotate(var(--tilt));transition:transform .25s ease,box-shadow .25s ease;min-width:0}
+    .polaroid:hover{transform:rotate(0) translateY(-5px);box-shadow:0 10px 22px #6c365033}
+    .polaroid img{width:100%;aspect-ratio:1/1.08;object-fit:cover;display:block;background:linear-gradient(135deg,#f4c6d9,#e8dff4);color:#86546d;font-size:.7rem}
+    .caption{font:clamp(.78rem,2vw,1rem) "Patrick Hand",cursive;text-align:center;margin:8px 0 0;line-height:1.15}
+    .caption span{color:#e36d99}
+    .reveal-controls{text-align:center;margin:30px 0}
+    .cute-btn{border:0;border-radius:999px;background:#e879a3;color:white;padding:13px 23px;box-shadow:0 6px 0 #c85d89;cursor:pointer;font-weight:700}
+    .cute-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c85d89}
+    .ending{margin:42px auto 0;max-width:760px;text-align:center;padding:30px 20px;background:#fff1f6;border:2px solid white;border-radius:32px;box-shadow:0 10px 30px #a34e7720}
+    .ending p{font:clamp(1.1rem,3vw,1.45rem)/1.5 "Patrick Hand",cursive;margin:10px 0}
+    .signature{font:1.2rem "Pacifico",cursive;color:#d65e91}
+    .footer{text-align:center;padding:24px 10px 35px;font:1rem "Patrick Hand",cursive}
+    .heart{display:inline-block;color:#e66d9a;animation:beat 1.2s infinite}@keyframes beat{50%{transform:scale(1.25)}}
+    @media(max-width:650px){.hero{min-height:570px;padding-top:50px}.moon{width:55px;height:55px;right:7%;top:7%}.months{grid-template-columns:1fr;gap:20px}.month,.month:last-child{grid-column:auto;max-width:none}.month{padding:15px 10px}.photos{gap:8px}.polaroid{padding:5px 5px 8px}.caption{font-size:.88rem}.topbar{font-size:1rem}.countdown{grid-template-columns:repeat(4,minmax(0,1fr));width:min(420px,100%);gap:6px}.timebox{padding:11px 3px;border-radius:13px}.timebox small{font-size:.87rem}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><span>♡ For You</span><span>Happy New Year 2027 ♡</span></div>
+  <header class="hero">
+    <div class="moon"></div>
+    <div class="stars"><i>✦</i><i>✧</i><i>✦</i><i>♡</i><i>✧</i><i>✦</i></div>
+    <p class="hero-kicker">A little surprise, made with love</p>
+    <h1>New Year 2027</h1>
+    <p class="subtitle">Our little countdown <span class="heart">♡</span></p>
+    <div class="countdown" aria-label="Countdown to New Year">
+      <div class="timebox"><strong id="days">00</strong><small>Days</small></div>
+      <div class="timebox"><strong id="hours">00</strong><small>Hours</small></div>
+      <div class="timebox"><strong id="minutes">00</strong><small>Minutes</small></div>
+      <div class="timebox"><strong id="seconds">00</strong><small>Seconds</small></div>
+    </div>
+    <p id="countdown-note">Until another year with you ♡</p>
+    <div class="music">
+      <button class="play" id="playButton" aria-label="Play song">▶</button>
+      <div class="music-meta"><b>Our Song ♡</b><small id="songStatus">Add your song in music/our-song.mp3</small><input id="seek" type="range" min="0" max="100" value="0" aria-label="Song progress"></div>
+      <span class="volume">♫</span>
+      <audio id="song" preload="metadata"><source src="music/our-song.mp3" type="audio/mpeg"></audio>
+    </div>
+    <div class="hint">Scroll down for our little memories ↓</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Seven months of you ♡</h2>
+      <p>Little moments, pretty smiles, and a hundred reasons to fall for you again.</p>
+    </section>
+    <div class="months" id="months">
+      <!-- Each month has three photos. Replace image files, but keep their names. -->
+      <section class="month" data-month="June">
+        <h3 class="month-title">June <span>♡</span></h3>
+        <div class="photos">
+          <figure class="polaroid" style="--tilt:-3deg"><img src="images/image1.jpeg" alt="June memory 1"><figcaption class="caption">Those eyes… my favourite view 🫠 <span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:2deg"><img src="images/image2.jpeg" alt="June memory 2"><figcaption class="caption">Your smile made my day 🌼<span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:-2deg"><img src="images/image3.jpeg" alt="June memory 3"><figcaption class="caption">I was already falling🤍 <span>♡</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="month" data-month="July">
+        <h3 class="month-title">July <span>♡</span></h3>
+        <div class="photos">
+          <figure class="polaroid" style="--tilt:2deg"><img src="images/image4.jpeg" alt="July memory 1"><figcaption class="caption">Cute is an understatement🤍 <span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:-2deg"><img src="images/image5.jpeg" alt="July memory 2"><figcaption class="caption">Your laugh is my comfort 🌼<span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:3deg"><img src="images/image6.jpeg" alt="July memory 3"><figcaption class="caption">How are you this pretty?🫠 <span>♡</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="month" data-month="August">
+        <h3 class="month-title">August <span>♡</span></h3>
+        <div class="photos">
+          <figure class="polaroid" style="--tilt:-2deg"><img src="images/image7.jpeg" alt="August memory 1"><figcaption class="caption">My favourite kind of chaos🫠 <span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:3deg"><img src="images/image8.jpeg" alt="August memory 2"><figcaption class="caption">A little peace called you 🤍<span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:-3deg"><img src="images/image9.jpeg" alt="August memory 3"><figcaption class="caption">Every detail feels special 🌼<span>♡</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="month" data-month="September">
+        <h3 class="month-title">September <span>♡</span></h3>
+        <div class="photos">
+          <figure class="polaroid" style="--tilt:3deg"><img src="images/image10.jpeg" alt="September memory 1"><figcaption class="caption">I could get lost in you 🌼<span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:-2deg"><img src="images/image11.jpeg" alt="September memory 2"><figcaption class="caption">You make ordinary magical 🤍<span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:2deg"><img src="images/image12.jpeg" alt="September memory 3"><figcaption class="caption">My heart picked you 🫠<span>♡</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="month" data-month="October">
+        <h3 class="month-title">October <span>♡</span></h3>
+        <div class="photos">
+          <figure class="polaroid" style="--tilt:-3deg"><img src="images/image13.jpeg" alt="October memory 1"><figcaption class="caption">My favourite notification 🤍<span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:2deg"><img src="images/image14.jpeg" alt="October memory 2"><figcaption class="caption">Your happiness, my happiness 🫠<span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:-1deg"><img src="images/image15.jpeg" alt="October memory 3"><figcaption class="caption">Still falling, a little more 🌼<span>♡</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="month" data-month="November">
+        <h3 class="month-title">November <span>♡</span></h3>
+        <div class="photos">
+          <figure class="polaroid" style="--tilt:2deg"><img src="images/image16.jpeg" alt="November memory 1"><figcaption class="caption">You make my world softer 🌼<span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:-3deg"><img src="images/image17.jpeg" alt="November memory 2"><figcaption class="caption">My favourite hello🫠 <span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:2deg"><img src="images/image18.jpeg" alt="November memory 3"><figcaption class="caption">A thousand little butterflies 🤍<span>♡</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="month" data-month="December">
+        <h3 class="month-title">December <span>♡</span></h3>
+        <div class="photos">
+          <figure class="polaroid" style="--tilt:-2deg"><img src="images/image19.jpeg" alt="December memory 1"><figcaption class="caption">My favourite part of this year 🤍<span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:3deg"><img src="images/image20.jpeg" alt="December memory 2"><figcaption class="caption">The best thing was you🌼 <span>♡</span></figcaption></figure>
+          <figure class="polaroid" style="--tilt:-2deg"><img src="images/image21.jpeg" alt="December memory 3"><figcaption class="caption">And I choose you again🫠 <span>♡</span></figcaption></figure>
+        </div>
+      </section>
+    </div>
+    <div class="reveal-controls"><button class="cute-btn" id="previewButton">Preview our memories ♡</button></div>
+    <section class="ending">
+      <h2>To my favourite person ♡</h2>
+      <p>Thank you for making this year feel a little more beautiful. I fell for your eyes, stayed for your heart, and keep finding new reasons to adore you.</p>
+      <p>Here's to new dreams, silly moments, warm hugs, and a year full of us.</p>
+      <p class="signature">Happy New Year, my love ♡</p>
+    </section>
+  </main>
+  <footer class="footer">Made with all my love <span class="heart">♥</span> just for you.</footer>
+
+  <script>
+    // Midnight in India: 1 January 2027, 00:00 IST.
+    const newYear = new Date("2027-01-01T00:00:00+05:30").getTime();
+    const $ = id => document.getElementById(id);
+    const months = [...document.querySelectorAll(".month")];
+    let revealStarted = false;
+    let revealTimer;
+
+    function revealMonths(){
+      if(revealStarted) return;
+      revealStarted = true;
+      $("countdown-note").textContent = "A new year, and seven little chapters of you ♡";
+      $("previewButton").textContent = "Our memories are blooming ♡";
+      $("previewButton").disabled = true;
+      months.forEach((month,index)=>{
+        setTimeout(()=>{
+          month.classList.add("revealed");
+          if(index===0) month.scrollIntoView({behavior:"smooth",block:"center"});
+          if(index===months.length-1) $("previewButton").disabled = false;
+        }, index*1450);
+      });
+      setTimeout(()=>{$("previewButton").textContent="Relive our memories ♡";$("previewButton").disabled=false;},months.length*1450+500);
+    }
+    function tick(){
+      const left = newYear - Date.now();
+      if(left <= 0){
+        $("days").textContent=$("hours").textContent=$("minutes").textContent=$("seconds").textContent="00";
+        if(!revealStarted) revealMonths();
+        return;
+      }
+      $("days").textContent=String(Math.floor(left/86400000)).padStart(2,"0");
+      $("hours").textContent=String(Math.floor(left%86400000/3600000)).padStart(2,"0");
+      $("minutes").textContent=String(Math.floor(left%3600000/60000)).padStart(2,"0");
+      $("seconds").textContent=String(Math.floor(left%60000/1000)).padStart(2,"0");
+    }
+    tick(); setInterval(tick,1000);
+    $("previewButton").addEventListener("click",()=>{
+      if(revealStarted){months.forEach(m=>m.classList.remove("revealed"));revealStarted=false;}
+      revealMonths();
+    });
+
+    const audio=$("song"), playButton=$("playButton"), seek=$("seek");
+    playButton.addEventListener("click",async()=>{
+      if(audio.paused){
+        try{await audio.play();playButton.textContent="Ⅱ";$("songStatus").textContent="Now playing ♡";}
+        catch(e){$("songStatus").textContent="Add music/our-song.mp3 to play your song";}
+      }else{audio.pause();playButton.textContent="▶";}
+    });
+    audio.addEventListener("timeupdate",()=>{
+      if(audio.duration){seek.value=(audio.currentTime/audio.duration)*100;}
+    });
+    seek.addEventListener("input",()=>{if(audio.duration)audio.currentTime=(seek.value/100)*audio.duration;});
+    audio.addEventListener("ended",()=>{playButton.textContent="▶";$("songStatus").textContent="Play it again? ♡";});
+    audio.addEventListener("error",()=>{$("songStatus").textContent="Add your MP3 as music/our-song.mp3";});
+  </script>
+</body>
+</html>
